@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bewerbungsformular – Ausbildung</title>
+  <style>
+    /* Grunddesign */
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #f5f7fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background-color: #fff;
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      width: 100%;
+      max-width: 500px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #007acc;
+      margin-bottom: 1.5rem;
+    }
+
+    label {
+      display: block;
+      margin-top: 1rem;
+      font-weight: 600;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.5rem;
+      margin-top: 0.25rem;
+      border: 2px solid #ccc;
+      border-radius: 6px;
+      font-size: 1rem;
+      transition: 0.2s;
+    }
+
+    /* :first-of-type → erstes Eingabefeld */
+    input:first-of-type {
+      border-radius: 10px;
+      background-color: #eef7ff;
+    }
+
+    /* Fokuszustand */
+    input:focus, textarea:focus, select:focus {
+      border-color: #007acc;
+      box-shadow: 0 0 5px #007acc;
+      outline: none;
+    }
+
+    /* Validierung */
+    input:invalid, select:invalid, textarea:invalid {
+      border-color: #ff6b6b;
+    }
+
+    input:valid, select:valid, textarea:valid {
+      border-color: #00b894;
+    }
+
+    /* Radio-Gruppe */
+    .radio-group {
+      margin-top: 1rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .radio-group input[type="radio"] {
+      margin-right: 0.3rem;
+      accent-color: #007acc; /* moderne Farbe für Radios */
+    }
+
+    .radio-group input[type="radio"]:checked {
+      outline: 2px solid #007acc;
+      background-color: #e6f4ff;
+      box-shadow: 0 0 4px #007acc;
+    }
+
+    .radio-group input[type="radio"]:checked + label {
+      color: #007acc;
+      font-weight: bold;
+    }
+
+    /* Button */
+    button {
+      display: block;
+      width: 100%;
+      margin-top: 1.5rem;
+      padding: 0.75rem;
+      background-color: #007acc;
+      color: white;
+      font-size: 1rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #005fa3;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>Bewerbungsformular</h1>
+
+    <form>
+      <!-- Name -->
+      <label for="name">Vollständiger Name:</label>
+      <input type="text" id="name" name="name" placeholder="Max Mustermann" required>
+
+      <!-- E-Mail -->
+      <label for="email">E-Mail-Adresse:</label>
+      <input type="email" id="email" name="email" placeholder="beispiel@mail.de" required>
+
+      <!-- Position -->
+      <label for="position">Gewünschte Ausbildungsrichtung:</label>
+      <select id="position" name="position" required>
+        <option value="">Bitte auswählen...</option>
+        <option value="fachinformatiker">Fachinformatiker/in – Anwendungsentwicklung</option>
+        <option value="mediengestalter">Mediengestalter/in Digital & Print</option>
+        <option value="it-systemelektroniker">IT-Systemelektroniker/in</option>
+      </select>
+
+      <!-- Verfügbarkeit -->
+      <fieldset class="radio-group">
+        <legend>Verfügbarkeit:</legend>
+
+        <div>
+          <input type="radio" id="vollzeit" name="availability" value="vollzeit" required>
+          <label for="vollzeit">Vollzeit</label>
+        </div>
+
+        <div>
+          <input type="radio" id="teilzeit" name="availability" value="teilzeit">
+          <label for="teilzeit">Teilzeit</label>
+        </div>
+
+        <div>
+          <input type="radio" id="sofort" name="availability" value="sofort">
+          <label for="sofort">Ab sofort verfügbar</label>
+        </div>
+      </fieldset>
+
+      <!-- Nachricht -->
+      <label for="message">Nachricht / Motivation:</label>
+      <textarea id="message" name="message" rows="4" placeholder="Erzählen Sie uns, warum Sie diese Ausbildung interessiert..." required></textarea>
+
+      <!-- Button -->
+      <button type="submit">Bewerbung absenden 🚀</button>
+    </form>
+  </div>
+
+</body>
+</html>
